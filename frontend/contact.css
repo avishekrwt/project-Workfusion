@@ -1,0 +1,336 @@
+/* ====================
+   Contact Page Styles
+==================== */
+
+/* Header Section */
+header.main-banner {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 10%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2)), url('image/contact-background.jpg');
+  background-position: center;
+  background-size: cover;
+  position: relative;
+  overflow: hidden;
+}
+
+header.main-banner .contact-content {
+  text-align: left;
+  max-width: 900px;
+}
+
+header.main-banner .contact-content h1 {
+  font-size: 10rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 0;
+  mix-blend-mode: difference;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+}
+
+header.main-banner .contact-content p {
+  font-size: 1.7rem;
+  line-height: 1.8;
+  color: white;
+  mix-blend-mode: difference !important;
+  margin: 20px 0 0;
+  font-weight: 400;
+  opacity: 0.9;
+  max-width: 650px;
+}
+
+/* Build Section */
+.build-section {
+  background: linear-gradient(to bottom, #000, #2c2c2c);
+  color: var(--text-color);
+  padding: 80px 0;
+}
+
+.build-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Heading Styles for Contact Sections */
+.section-heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 30px;
+  position: relative;
+  padding-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 160px;
+  height: 3px;
+  background: var(--primary-color);
+}
+
+.calendly-container .section-heading {
+  color: #d3f1f5; /* Matching Calendly's text color */
+  margin-bottom: 15px;
+  padding-left: 10px;
+}
+
+.form-container .section-heading {
+  color: white;
+  margin-bottom: 85px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .section-heading {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-heading {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+  
+  .section-heading::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+.div1 {
+  width: 100%;
+  padding: 20px;
+  margin-bottom: 50px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.div1 h1 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  max-width: 500px;
+  text-align: left;
+}
+
+/* Layout Containers */
+.div2 {
+  display: flex;
+  gap: 40px;
+}
+
+.calendly-wrapper,
+.form-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.calendly-wrapper {
+  width: 60%;
+}
+
+.form-wrapper {
+  width: 40%;
+}
+
+.section-subheading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 15px;
+}
+
+/* Remove scrolling from Calendly */
+.calendly-container {
+  overflow: hidden;
+}
+.calendly-container {
+  width: 60%;
+  background: #141414;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  min-height: 600px;
+  position: relative;
+}
+
+.form-container {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.contact-form {
+  width: 100%;
+  padding: 30px;
+  background-color: #141414;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Form Styling */
+.form-row {
+  display: flex;
+  gap: 20px;
+  flex-direction: row;
+}
+
+.name-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-form label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid #333;
+  border-radius: 5px;
+  background-color: #222;
+  color: #fff;
+  width: 100%;
+  transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 150px;
+  flex: 1;
+}
+
+.contact-form .form-group:last-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.btn-send {
+  margin-top: auto;
+  align-self: flex-start;
+  background-color: var(--primary-color);
+  color: var(--background-dark);
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-send:hover {
+  background-color: var(--secondary-color);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1200px) {
+  header.main-banner .contact-content h1 {
+    font-size: 8rem;
+  }
+
+  .div2 {
+    gap: 30px;
+  }
+
+}
+
+@media (max-width: 992px) {
+  header.main-banner .contact-content h1 {
+    font-size: 6rem;
+  }
+
+  header.main-banner .contact-content p {
+    font-size: 1.5rem;
+  }
+
+  .div2 {
+    flex-direction: column;
+  }
+
+  .calendly-wrapper,
+  .form-wrapper {
+    width: 100%;
+  }
+  .calendly-container,
+  .form-container {
+    width: 100%;
+  }
+
+  .calendly-container {
+    aspect-ratio: unset;
+    max-height: none;
+    height: auto;
+  }
+
+  .form-container {
+    height: auto;
+  }
+
+  .calendly-inline-widget {
+    min-height: 600px;
+    height: 100vh !important; 
+  }
+
+  .div1 h1,
+  .contact-header h1,
+  .contact-content p {
+    text-align: center;
+    margin: 0 auto 50px;
+  }
+
+  .contact-header h1 {
+    font-size: clamp(4rem, 10vw, 12rem);
+  }
+}
+
+
+@media (max-width: 480px) {
+  header.main-banner .contact-content h1 {
+    font-size: 3rem;
+  }
+
+  header.main-banner .contact-content p {
+    font-size: 1.2rem;
+  }
+
+  .calendly-container {
+    min-height: 500px;
+  }
+
+  .calendly-inline-widget {
+    min-height: 500px;
+  }
+}

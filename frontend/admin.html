@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="admin.js" defer></script>
+  <script src="chatbot.js" defer></script>
+</head>
+<body data-bs-theme="dark">
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html" aria-label="Home">
+      <img src="image/logo-regular-free-img.png" alt="Company Logo" height="40">
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html" aria-label="Home">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html" aria-label="About">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="services.html" aria-label="Services">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="portfolio.html" aria-label="Portfolio">Portfolio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html" aria-label="Contact">Contact</a>
+        </li>
+      </ul>
+      
+      <div class="d-flex">
+        <button class="btn btn-outline-light logout-btn" onclick="logout()" id="logoutButton">
+          <i class="bi bi-box-arrow-right me-1"></i> Log Out
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <div class="container mt-5 pt-4">
+    <h1 class="mb-4">Admin Dashboard</h1>
+    
+    <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="users-tab" data-bs-toggle="tab" data-bs-target="#users-tab-pane" type="button" role="tab">Users</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="projects-tab" data-bs-toggle="tab" data-bs-target="#projects-tab-pane" type="button" role="tab">Projects</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tasks-tab" data-bs-toggle="tab" data-bs-target="#tasks-tab-pane" type="button" role="tab">Tasks</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="messages-tab" data-bs-toggle="tab" data-bs-target="#messages-tab-pane" type="button" role="tab">Messages</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="create-tab" data-bs-toggle="tab" data-bs-target="#create-tab-pane" type="button" role="tab">Create</button>
+      </li>
+    </ul>
+    
+    <div class="tab-content" id="adminTabsContent">
+      <!-- Users Tab -->
+      <div class="tab-pane fade show active" id="users-tab-pane" role="tabpanel">
+        <div class="card bg-dark border-light">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">User Management</h5>
+            <div class="input-group" style="width: 300px;">
+              <input type="text" id="userSearch" class="form-control bg-dark text-light" placeholder="Search users...">
+              <button class="btn btn-outline-secondary" type="button" onclick="searchUsers()">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-dark table-hover">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                    <th>Last Login</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table">
+                  <!-- Will be populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Projects Tab -->
+      <div class="tab-pane fade" id="projects-tab-pane" role="tabpanel">
+        <div class="card bg-dark border-light">
+          <div class="card-header">
+            <h5 class="mb-0">All Projects</h5>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-dark table-hover">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Client</th>
+                    <th>Status</th>
+                    <th>Progress</th>
+                    <th>Due Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="projects-table">
+                  <!-- Will be populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Tasks Tab -->
+      <div class="tab-pane fade" id="tasks-tab-pane" role="tabpanel">
+        <div class="card bg-dark border-light">
+          <div class="card-header">
+            <h5 class="mb-0">All Tasks</h5>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-dark table-hover">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Project</th>
+                    <th>Client</th>
+                    <th>Status</th>
+                    <th>Due Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tasks-table">
+                  <!-- Will be populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Messages Tab -->
+      <div class="tab-pane fade" id="messages-tab-pane" role="tabpanel">
+        <div class="card bg-dark border-light">
+          <div class="card-header">
+            <h5 class="mb-0">All Messages</h5>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-dark table-hover">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Subject</th>
+                    <th>Recipient</th>
+                    <th>Recipient Email</th>
+                    <th>Sender Email</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="messages-table">
+                  <!-- Will be populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Create Tab -->
+      <div class="tab-pane fade" id="create-tab-pane" role="tabpanel">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <div class="card bg-dark border-light">
+              <div class="card-header">
+                <h5>Add Project</h5>
+              </div>
+              <div class="card-body">
+                <form id="add-project-form">
+                  <div class="mb-3">
+                    <label class="form-label">User ID</label>
+                    <input type="number" class="form-control bg-dark text-light" name="userId" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Project Name</label>
+                    <input type="text" class="form-control bg-dark text-light" name="name" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control bg-dark text-light" name="description"></textarea>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select class="form-select bg-dark text-light" name="status">
+                      <option value="Not Started">Not Started</option>
+                      <option value="In Progress">In Progress</option>
+                      <option value="Review">Review</option>
+                      <option value="Completed">Completed</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Progress (0-100)</label>
+                    <input type="number" class="form-control bg-dark text-light" name="progress" min="0" max="100">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Due Date</label>
+                    <input type="date" class="form-control bg-dark text-light" name="dueDate">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Manager</label>
+                    <input type="text" class="form-control bg-dark text-light" name="manager">
+                  </div>
+                  <button type="submit" class="btn btn-primary">Add Project</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 mb-4">
+            <div class="card bg-dark border-light">
+              <div class="card-header">
+                <h5>Add Task</h5>
+              </div>
+              <div class="card-body">
+                <form id="add-task-form">
+                  <div class="mb-3">
+                    <label class="form-label">Project ID</label>
+                    <input type="number" class="form-control bg-dark text-light" name="projectId" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control bg-dark text-light" name="title" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control bg-dark text-light" name="description"></textarea>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Due Date</label>
+                    <input type="date" class="form-control bg-dark text-light" name="dueDate">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select class="form-select bg-dark text-light" name="status">
+                      <option value="Pending">Pending</option>
+                      <option value="In Progress">In Progress</option>
+                      <option value="Completed">Completed</option>
+                      <option value="Overdue">Overdue</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Priority</label>
+                    <select class="form-select bg-dark text-light" name="priority">
+                      <option value="Low">Low</option>
+                      <option value="Medium">Medium</option>
+                      <option value="High">High</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Add Task</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 mb-4">
+            <div class="card bg-dark border-light">
+              <div class="card-header">
+                <h5>Send Message</h5>
+              </div>
+              <div class="card-body">
+                <form id="send-message-form">
+                  <div class="mb-3">
+                    <label class="form-label">User ID</label>
+                    <input type="number" class="form-control bg-dark text-light" name="userId" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Subject</label>
+                    <input type="text" class="form-control bg-dark text-light" name="subject" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Content</label>
+                    <textarea class="form-control bg-dark text-light" name="content" rows="4" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- New Create User Form -->
+            <div class="card bg-dark border-light mt-4">
+              <div class="card-header">
+                <h5>Create User</h5>
+              </div>
+              <div class="card-body">
+                <form id="create-user-form">
+                  <div class="mb-3">
+                    <label class="form-label">First Name</label>
+                    <input type="text" class="form-control bg-dark text-light" name="firstName" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" class="form-control bg-dark text-light" name="lastName" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control bg-dark text-light" name="email" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control bg-dark text-light" name="password" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Admin Password</label>
+                    <input type="password" class="form-control bg-dark text-light" name="adminPassword" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Create User</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Details Modal -->
+  <div class="modal fade" id="userDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content bg-dark">
+        <div class="modal-header">
+          <h5 class="modal-title">User Details</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="userDetailsContent">
+          <!-- Will be populated by JavaScript -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Project Modal -->
+<div class="modal fade" id="editProjectModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content bg-dark">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Project</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-project-form">
+          <input type="hidden" id="edit-project-id">
+          <div class="mb-3">
+            <label class="form-label">Project Name</label>
+            <input type="text" class="form-control bg-dark text-light" id="edit-project-name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control bg-dark text-light" id="edit-project-description"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select class="form-select bg-dark text-light" id="edit-project-status">
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Review">Review</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Progress (0-100)</label>
+            <input type="number" class="form-control bg-dark text-light" id="edit-project-progress" min="0" max="100">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Due Date</label>
+            <input type="date" class="form-control bg-dark text-light" id="edit-project-due-date">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Manager</label>
+            <input type="text" class="form-control bg-dark text-light" id="edit-project-manager">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Project File</label>
+            <input type="file" class="form-control bg-dark text-light" id="edit-project-file">
+            <div class="mt-2" id="current-file-container" style="display: none;">
+              <small>Current file: <a href="#" id="current-file-link" target="_blank"></a></small>
+              <button type="button" class="btn btn-sm btn-danger ms-2" onclick="removeProjectFile()">
+                <i class="bi bi-trash"></i> Remove
+              </button>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Task Modal -->
+<div class="modal fade" id="editTaskModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content bg-dark">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Task</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-task-form">
+          <input type="hidden" id="edit-task-id">
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control bg-dark text-light" id="edit-task-title" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control bg-dark text-light" id="edit-task-description"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Due Date</label>
+            <input type="date" class="form-control bg-dark text-light" id="edit-task-due-date">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select class="form-select bg-dark text-light" id="edit-task-status">
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Overdue">Overdue</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Priority</label>
+            <select class="form-select bg-dark text-light" id="edit-task-priority">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Message Details Modal -->
+<div class="modal fade" id="messageDetailsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content bg-dark">
+      <div class="modal-header">
+        <h5 class="modal-title">Message Details</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="messageDetailsContent">
+        <!-- Will be populated by JavaScript -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Load Chatbot Widget -->
+  <div id="chatbot-widget-placeholder"></div>
+
+  <script>
+    // Load chatbot widget
+    document.addEventListener('DOMContentLoaded', function() {
+      fetch('chatbot-widget.html')
+        .then(response => response.text())
+        .then(html => {
+          const placeholder = document.getElementById('chatbot-widget-placeholder');
+          if (placeholder) {
+            placeholder.innerHTML = html;
+            // Manually initialize the chatbot after loading
+            initializeChatbot();
+          }
+        })
+        .catch(error => console.error('Error loading chatbot:', error));
+    });
+  </script>
+</body>
+</html>

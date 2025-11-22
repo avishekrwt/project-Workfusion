@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Advertising Agency</title>
+    <link rel="icon" type="image/x-icon" href="image/favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="about.css">
+    <script src="chatbot.js" defer></script>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" 
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <!-- Header Section with About Content -->
+    <header class="main-banner" role="banner">
+         <!-- Navigation Bar -->
+    <nav id="navbar-placeholder" aria-label="Main navigation"></nav>
+
+        <!-- About Content Inside Header -->
+        <div class="about-content">
+            <h1>ABOUT</h1>
+            <p>Since our inception, we have 
+                been dedicated to pushing the 
+                boundaries of digital marketing 
+                and advertising. Our expertise 
+                spans across industries, delivering 
+                tailored solutions that drive real 
+                results. </p>
+        </div>
+    </header>
+
+    <section class="about-us">
+        <div class="container">
+            <div class="part part1">
+                <h2>A FEW WORDS ABOUT US</h2>
+                <p>We are an innovative media advertising agency, blending creativity and strategy to help brands succeed.</p>
+            </div>
+            <div class="part part2">
+                <!-- This part is intentionally left empty -->
+            </div>
+            <div class="part part3">
+                <img src="image/exp.jpg" alt="Placeholder Image" class="left-image">
+            </div>
+            <div class="part part4">
+                <h2>We think different...</h2>
+                <p>We believe in innovation and bold 
+                    ideas. Our approach combines 
+                    cutting-edge marketing 
+                    techniques with compelling 
+                    storytelling to create 
+                    unforgettable brand experiences. </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- True Partnership Section -->
+    <section class="true-partnership">
+        <div class="container">
+            <div class="part part-left">
+                <h2>A TRUE PARTNERSHIP</h2>
+                <p>Our clients are at the heart of 
+                    everything we do. We build long
+                    term relationships based on trust, 
+                    collaboration, and shared success. 
+                    Let’s grow together. </p>
+            </div>
+            <div class="part part-right">
+                <!-- This part is intentionally left empty -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section class="our-client" aria-labelledby="our-clients-heading">
+        <div class="container my-5">
+            <div class="row align-items-center">
+                <div class="col-md-5 text-md-start text-center">
+                    <p class="text-uppercase text-muted fw-bold small">Take a look at</p>
+                    <h1 id="our-clients-heading" class="fw-bold">Our Clients</h1>
+                </div>
+                <div class="col-md-7">
+                    <div class="logo-grid">
+                        <div class="logo-box"><img src="image/comp_logo.png" alt="Client Logo 1"></div>
+                        <div class="logo-box"><img src="image/comp_logo.png" alt="Client Logo 2"></div>
+                        <div class="logo-box"><img src="image/comp_logo.png" alt="Client Logo 3"></div>
+                        <div class="logo-box"><img src="image/comp_logo.png" alt="Client Logo 4"></div>
+                        <div class="logo-box"><img src="image/comp_logo.png" alt="Client Logo 5"></div>
+                        <div class="logo-box"><img src="image/comp_logo.png" alt="Client Logo 6"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Footer Section -->
+    <footer id="footer-placeholder" role="contentinfo"></footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="btn" aria-label="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+<!-- Load Chatbot Widget -->
+<div id="chatbot-widget-placeholder"></div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="components.js" defer></script>
+<script src="script.js" defer></script>
+<script src="chatbot.js" defer></script>
+    <script>
+        // Refresh navbar state on every page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.updateNavbarAuthState) {
+                window.updateNavbarAuthState();
+            }
+            
+            // Load navbar and footer components
+            fetch('navbar.html')
+                .then(response => response.text())
+                .then(html => {
+                    const placeholder = document.getElementById('navbar-placeholder');
+                    if (placeholder) placeholder.innerHTML = html;
+                });
+                
+            fetch('footer.html')
+                .then(response => response.text())
+                .then(html => {
+                    const footer = document.querySelector('footer-placeholder');
+                    if (footer) footer.innerHTML = html;
+                });
+        });
+
+        // Load chatbot widget and initialize
+    document.addEventListener('DOMContentLoaded', function() {
+        fetch('chatbot-widget.html')
+            .then(response => response.text())
+            .then(html => {
+                const placeholder = document.getElementById('chatbot-widget-placeholder');
+                if (placeholder) {
+                    placeholder.innerHTML = html;
+                    // Initialize the chatbot after loading
+                    if (window.initializeChatbot) {
+                        window.initializeChatbot();
+                    }
+                }
+            })
+            .catch(error => console.error('Error loading chatbot:', error));
+    });
+    </script>
+</body>
+</html>

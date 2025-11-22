@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Client Portal</title>
+  <link rel="icon" type="image/x-icon" href="image/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="chatbot.js" defer></script>
+</head>
+<body data-bs-theme="dark">
+  
+<!-- Load Chatbot Widget -->
+<div id="chatbot-widget-placeholder"></div>
+
+<script>
+  // Load chatbot widget
+  document.addEventListener('DOMContentLoaded', function() {
+    fetch('chatbot-widget.html')
+      .then(response => response.text())
+      .then(html => {
+        const placeholder = document.getElementById('chatbot-widget-placeholder');
+        if (placeholder) {
+          placeholder.innerHTML = html;
+          // Manually initialize the chatbot after loading
+          initializeChatbot();
+        }
+      })
+      .catch(error => console.error('Error loading chatbot:', error));
+  });
+</script>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html" aria-label="Home">
+        <img src="image/logo-regular-free-img.png" alt="Company Logo">
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html" aria-label="Home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html" aria-label="About">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="services.html" aria-label="Services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="portfolio.html" aria-label="Portfolio">Portfolio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html" aria-label="Contact">Contact</a>
+          </li>
+        </ul>
+        
+        <div class="d-flex align-items-center">
+          <button class="btn btn-outline-light me-2" onclick="toggleTheme()">
+            <i class="bi bi-moon-stars"></i>
+          </button>
+          <button class="btn btn-outline-light logout-btn" onclick="logout()">
+            <i class="bi bi-box-arrow-right me-1"></i> Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <button class="collapse-toggle" onclick="toggleCollapse()">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+    
+    <a href="#dashboard-content" onclick="showSection('dashboard', this)" class="active">
+      <span class="sidebar-icon">📊</span>
+      <span class="sidebar-text">Dashboard</span>
+    </a>
+    <a href="#account-content" onclick="showSection('account', this)">
+      <span class="sidebar-icon">👤</span>
+      <span class="sidebar-text">Account</span>
+    </a>
+    <a href="#" onclick="showSection('payments', this)">
+      <span class="sidebar-icon">💳</span>
+      <span class="sidebar-text">Payments</span>
+    </a>
+  </div>
+
+  <!-- Main Content -->
+  <div id="main-content">
+    <!-- Dashboard Content -->
+    <div id="dashboard-content" class="section-content active">
+      <div class="row">
+        <!-- Welcome Card -->
+        <div class="col-md-12 mb-4">
+          <div class="card bg-dark border-light">
+            <div class="card-body">
+              <h2 class="card-title">Welcome back, <span id="client-name">Client</span>!</h2>
+              <p class="card-text">Here's what's happening with your projects.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Stats Cards -->
+        <div class="col-md-4 mb-4">
+          <div class="card bg-dark border-primary stats-card hovereffect" id="active-projects-card">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="card-subtitle mb-2 text-muted">Active Projects</h6>
+                  <h3 class="card-title" id="active-projects">3</h3>
+                </div>
+                <i class="bi bi-folder2-open fs-1 text-primary"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+          <div class="card bg-dark border-success stats-card hovereffect" id="tasks-due-card">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="card-subtitle mb-2 text-muted">Tasks Due</h6>
+                  <h3 class="card-title" id="due-tasks">2</h3>
+                </div>
+                <i class="bi bi-calendar-check fs-1 text-success"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+          <div class="card bg-dark border-warning stats-card hovereffect" id="unread-messages-card">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="card-subtitle mb-2 text-muted">Messages</h6>
+                  <h3 class="card-title" id="unread-messages">1</h3>
+                </div>
+                <i class="bi bi-envelope fs-1 text-warning"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Recent Projects -->
+        <div class="col-md-8 mb-4">
+          <div class="card bg-dark border-light">
+            <div class="card-header border-light">
+                <h5 class="mb-0" id="projects-card">Recent Projects</h5>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-dark table-hover">
+                  <thead>
+                    <tr>
+                      <th>Project</th>
+                      <th>Status</th>
+                      <th>Progress</th>
+                      <th>Due Date</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="projects-table">
+                    <!-- Will be populated by JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="col-md-4 mb-4">
+          <div class="card bg-dark border-light">
+            <div class="card-header border-light">
+              <h5 class="mb-0">Recent Activity</h5>
+            </div>
+            <div class="card-body">
+              <div class="activity-feed" id="activity-feed">
+                <!-- Will be populated by JavaScript -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Account Content Section -->
+    <div id="account-content" class="section-content" style="display: none;">
+      <div class="row">
+        <!-- Account Overview -->
+        <div class="col-md-4 mb-4">
+          <div class="card bg-dark border-light">
+            <div class="card-header border-light d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">Account Overview</h5>
+              <button class="btn btn-sm btn-outline-danger" onclick="confirmDeleteAccount()">
+                <i class="bi bi-trash"></i> Delete Account
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="text-center mb-4">
+                <div class="avatar-container mb-3">
+                  <img id="profile-pic" 
+                    class="rounded-circle" 
+                    width="120" 
+                    height="120" 
+                    alt="Profile Picture"
+                    onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name='+encodeURIComponent(document.getElementById('account-name').textContent)+'&background=random'">
+                  <button class="btn btn-sm btn-primary change-avatar-btn" onclick="document.getElementById('avatar-upload').click()">
+                    <i class="bi bi-camera"></i>
+                  </button>
+                  <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                </div>
+                <h4 id="account-name">Abhishek_Rawat</h4>
+                <p class="text-muted" id="account-email">abhishekrwt15@gmail.com</p>
+              </div>
+              
+              <div class="account-stats">
+                <div class="d-flex justify-content-between py-2 border-bottom border-secondary">
+                  <span>Member Since</span>
+                  <span id="member-since">Loading...</span>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom border-secondary">
+                  <span>Last Login</span>
+                  <span id="last-login">Loading...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Account Details Form -->
+        <div class="col-md-8 mb-4">
+          <div class="card bg-dark border-light">
+            <div class="card-header border-light">
+              <h5 class="mb-0">Account Details</h5>
+            </div>
+            <div class="card-body">
+              <form id="account-form">
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label for="first-name" class="form-label">First Name</label>
+                    <input type="text" class="form-control bg-dark text-white" id="first-name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="last-name" class="form-label">Last Name</label>
+                    <input type="text" class="form-control bg-dark text-white" id="last-name" required>
+                  </div>
+                </div>
+                
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email Address</label>
+                  <input type="email" class="form-control bg-dark text-white" id="email" required>
+                </div>
+                
+                <div class="mb-3">
+                  <label for="current-password" class="form-label">Current Password (for changes)</label>
+                  <input type="password" class="form-control bg-dark text-white" id="current-password">
+                </div>
+                
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label for="new-password" class="form-label">New Password</label>
+                    <input type="password" class="form-control bg-dark text-white" id="new-password">
+                    <div class="form-text">Leave blank to keep current</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="confirm-password" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control bg-dark text-white" id="confirm-password">
+                  </div>
+                </div>
+                
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                   <button type="button" class="btn btn-secondary me-md-2" onclick="resetForm()">Reset</button>
+                   <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payments Content Section -->
+<div id="payments-content" class="section-content" style="display: none;">
+  <div class="row">
+    <div class="col-md-8 mx-auto">
+      <!-- Payment Form Step 1 -->
+      <div class="card bg-dark border-light mb-4" id="payment-form-step1">
+        <div class="card-header border-light">
+          <h5 class="mb-0">Make a Payment</h5>
+        </div>
+        <div class="card-body">
+          <form id="payment-details-form">
+            <div class="mb-3">
+              <label for="payment-fullname" class="form-label">Full Name</label>
+              <input type="text" class="form-control bg-dark text-white" id="payment-fullname" required>
+            </div>
+            
+            <div class="mb-3">
+              <label for="payment-email" class="form-label">Email Address</label>
+              <input type="email" class="form-control bg-dark text-white" id="payment-email" required>
+            </div>
+            
+            <div class="mb-3">
+              <label for="payment-project" class="form-label">Select Project</label>
+              <select class="form-select bg-dark text-white" id="payment-project" required>
+                <option value="" selected disabled>Choose a project</option>
+                <!-- Will be populated by JavaScript -->
+              </select>
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+              <button type="submit" class="btn btn-primary">Next <i class="bi bi-arrow-right"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Payment Form Step 2 -->
+      <div class="card bg-dark border-light mb-4" id="payment-form-step2" style="display: none;">
+        <div class="card-header border-light d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Complete Payment</h5>
+          <button class="btn btn-sm btn-outline-secondary" onclick="backToPaymentStep1()">
+            <i class="bi bi-arrow-left"></i> Back
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="text-center mb-4">
+            <img src="image/logo-regular-free-img.png" alt="Company Logo" style="max-height: 60px;" class="mb-3">
+            <h4>Payment for: <span id="payment-project-name"></span></h4>
+          </div>
+          
+          <!-- Centered Bank Transfer Section -->
+          <div class="row justify-content-center">
+            <div class="col-md-8">
+              <div class="card bg-dark border-secondary">
+                <div class="card-body text-center">
+                  <h5 class="card-title">Bank Transfer</h5>
+                  <div class="my-4">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://yourpaymentlink.com" alt="Payment QR Code" class="img-fluid mb-3">
+                    <p class="small text-muted">Scan this QR code to make payment</p>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Bank Details</label>
+                    <div class="bg-dark p-3 rounded small mx-auto" style="max-width: 400px;">
+                      <p class="mb-1"><strong>Account Name:</strong> Brandify12434</p>
+                      <p class="mb-1"><strong>Account Number:</strong> 1234567890</p>
+                      <p class="mb-1"><strong>IFSC Code:</strong> ABCD0123456</p>
+                      <p class="mb-1"><strong>Bank Name:</strong> Example Bank</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="alert alert-info mt-4 text-center">
+            <i class="bi bi-info-circle"></i> After successful payment, an email will be sent to you with the payment receipt.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="loadnavbar.js"></script>
+  <script src="dashboard.js"></script>
+
+</body>
+</html>

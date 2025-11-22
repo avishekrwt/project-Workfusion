@@ -1,0 +1,427 @@
+:root {
+    --primary-color: #00d1ff;
+    --secondary-color: #f8d210;
+    --background-dark: #121212;
+    --background-light: #1a1a1a;
+    --text-color: #fff;
+    --text-light: #ccc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #000;
+    color: white;
+}
+
+/* Header Section */
+header.main-banner {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 10%;
+    background: linear-gradient(to top , rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.2)), url('image/about-background.jpg');
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+}
+
+/* About Content Inside Header */
+header.main-banner .about-content {
+    text-align: left;
+    max-width: 900px;
+}
+
+header.main-banner .about-content h1 {
+    font-size: 10rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0;
+    mix-blend-mode: difference !important;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+header.main-banner .about-content p {
+    font-size: 1.7rem;
+    line-height: 1.8;
+    color: white;
+    mix-blend-mode: difference;
+    margin: 20px 0 0;
+    font-weight: 400;
+    opacity: 0.9;
+    max-width: 650px;
+}
+
+/* Responsive Adjustments for Header */
+@media (max-width: 1200px) {
+    header.main-banner .about-content h1 {
+        font-size: 8rem;
+    }
+}
+
+@media (max-width: 992px) {
+    header.main-banner .about-content h1 {
+        font-size: 6rem;
+    }
+
+    header.main-banner .about-content p {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    header.main-banner {
+        padding: 0 5%;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    header.main-banner .about-content h1 {
+        font-size: 4rem;
+        line-height: 1.1;
+    }
+
+    header.main-banner .about-content p {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header.main-banner .about-content h1 {
+        font-size: 3rem;
+    }
+
+    header.main-banner .about-content p {
+        font-size: 1.2rem;
+    }
+}
+
+/* About Us Section */
+.about-us {
+    padding: 50px 0;
+    background-color: #000;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.part {
+    flex: 1 1 50%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.part1, .part4 {
+    display: flex;
+    color: #808080;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-us .container .part.part1 p {
+    font-size: 2.5em;
+    font-weight: bold;
+    line-height: 1.2;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.about-us .container .part.part4 p {
+    font-size: 1.4em;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #808080;
+    margin-bottom: 20px;
+}
+
+.part3 {
+    display: flex;
+    align-items: center;
+}
+
+.left-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 0 auto;
+}
+
+.text-content {
+    flex: 1;
+}
+.about-us .container .part.part4 h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #e6dfdf;
+    border-bottom: 2px solid #808080;
+    padding-bottom: 5px;
+}
+
+.about-us .container .part.part1 h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #808080;
+    border-bottom: 2px solid #808080;
+    padding-bottom: 5px;
+}
+
+/* Responsive Adjustments for About Us Section */
+@media (max-width: 992px) {
+    .about-us .container {
+        flex-direction: column;
+    }
+
+    .part {
+        flex: 1 1 100%;
+        padding: 15px;
+    }
+
+    .left-image {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-us .container .part.part1 p {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-us .container .part.part1 p {
+        font-size: 1.5em;
+    }
+}
+
+/* True Partnership Section */
+.true-partnership {
+    padding: 50px 0;
+    background-color: #000;
+    color: white;
+}
+
+.true-partnership .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.true-partnership .part {
+    flex: 1 1 50%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.true-partnership .part-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.true-partnership .part-left h2 {
+    font-size: 2em;
+    border-bottom: 2px solid #808080;
+    margin-bottom: 20px;
+    color: #808080;
+}
+
+.true-partnership .part-left p {
+    font-size: 1.4em;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #ffff;
+    margin-bottom: 20px;
+}
+
+/* Responsive Adjustments for True Partnership Section */
+@media (max-width: 992px) {
+    .true-partnership .container {
+        flex-direction: column;
+    }
+
+    .true-partnership .part {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .true-partnership .part-left h2 {
+        font-size: 1.8em;
+    }
+
+    .true-partnership .part-left p {
+        font-size: 1.2em;
+    }
+}
+
+@media (max-width: 480px) {
+    .true-partnership .part-left h2 {
+        font-size: 1.6em;
+    }
+
+    .true-partnership .part-left p {
+        font-size: 1.2em;
+    }
+}
+
+/* Clients Section */
+.our-client {
+    background-color: var(--background-light);
+    color: var(--text-color);
+    text-align: center;
+    padding: 50px 0;
+}
+
+.logo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+    background: transparent;
+    border-radius: 10px;
+}
+
+.logo-box {
+    width: 100%;
+    height: 20vh;
+    display: flex;
+    border: 2px solid #ff7300;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    background: transparent;
+    padding: 15px;
+}
+
+.logo-box img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+}
+
+/* Responsive Adjustments for Clients Section */
+@media (max-width: 768px) {
+    .logo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Footer Section */
+.site-footer {
+    background-color: var(--background-light);
+    padding: 50px 20px;
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.footer-social {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-title {
+    font-size: 18px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    color: var(--text-color);
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+.social-list {
+    list-style: none;
+    padding: 0;
+}
+
+.social-list li {
+    margin-bottom: 10px;
+}
+
+.social-link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.social-link:hover {
+    color: var(--secondary-color);
+}
+
+.footer-contact {
+    width: 45%;
+}
+
+.contact-location {
+    margin-bottom: 15px;
+}
+
+.contact-city {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.contact-detail {
+    margin: 5px 0;
+    font-size: 16px;
+    color: var(--text-light);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+}
+
+.footer-text {
+    font-size: 16px;
+    color: var(--text-light);
+}
+
+/* Responsive Design for Footer */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-social, .footer-contact {
+        width: 100%;
+        margin-bottom: 30px;
+    }
+}

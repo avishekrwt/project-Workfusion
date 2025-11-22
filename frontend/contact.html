@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Us - Get in touch with our Advertising & Marketing Agency for expert marketing strategies and digital advertising services." />
+  <meta name="keywords" content="contact, advertising, marketing, digital advertising, brand building" />
+  <title>Contact - Advertising Agency</title>
+  <link rel="icon" type="image/x-icon" href="image/favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" 
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" 
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="contact.css" />
+  <script src="chatbot.js" defer></script>
+  <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+  </script>
+  <script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "hHB0rsl4b_3VjBT60",
+      });
+   })();
+  </script>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header Section -->
+      <header class="main-banner" role="banner">
+         <!-- Navigation Bar -->
+          <nav id="navbar-placeholder" aria-label="Main navigation"></nav>
+
+        <!-- About Content Inside Header -->
+        <div class="contact-content">
+            <h1>Contact</h1>
+            <p>Got a question or an idea? We’re all ears! Feel free to reach out—we’re here to help
+            </p>
+        </div>
+    </header>
+
+
+
+<!-- Build Section -->
+<section class="build-section">
+    <div class="build-container">
+      <!-- Div 1: Heading Section (20%) -->
+      <div class="div1">
+        <h1>Let's build amazing things together...</h1>
+      </div>
+  
+      <!-- Div 2: Contact Section (80%) -->
+        <div class="div2">
+          <!-- Calendly Widget (60%) -->
+          <div class="calendly-container">
+            <h3 class="section-heading">Grab Time on Our Calendar</h3>
+            <div class="calendly-inline-widget" 
+                data-url="https://calendly.com/abhishekrwt15/30min?background_color=353434&text_color=d3f1f5&primary_color=00d1ff" 
+                style="width:100%;height:100%;">
+                <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+            </div>
+          </div>
+  
+           <div class="part2 form-container">
+            <h3 class="section-heading">Reach Out Directly</h3>
+            <form class="contact-form" method="POST">
+                <div class="form-row">
+                    <div class="form-group name-group">
+                          <label for="first-name">First Name *</label>
+                          <input type="text" id="first-name" name="first-name" placeholder="First" required>
+                      </div>
+                      <div class="form-group name-group">
+                          <label for="last-name">Last Name *</label>
+                          <input type="text" id="last-name" name="last-name" placeholder="Last" required>
+                      </div>
+                  </div>
+
+                  <!-- Email Field -->
+                  <div class="form-group">
+                      <label for="email">Email *</label>
+                      <input type="email" id="email" name="email" placeholder="Email" required>
+                  </div>
+
+                  <!-- Message Field -->
+                  <div class="form-group">
+                      <label for="message">Message *</label>
+                      <textarea id="message" name="message" rows="5" placeholder="Message" required></textarea>
+                  </div>
+
+                  <!-- Submit Button -->
+                  <button type="button" class="btn-send" onclick="sendMail()">SEND</button>
+                </form>
+      </div>
+    </div>
+</section>
+
+    <!-- Footer Section -->
+    <footer id="footer-placeholder" role="contentinfo"></footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="btn" aria-label="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+<!-- Load Chatbot Widget -->
+<div id="chatbot-widget-placeholder"></div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="components.js" defer></script>
+<script src="script.js" defer></script>
+<script src="chatbot.js" defer></script>
+    <script>
+        // Refresh navbar state on every page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.updateNavbarAuthState) {
+                window.updateNavbarAuthState();
+            }
+            
+            // Load navbar and footer components
+            fetch('navbar.html')
+                .then(response => response.text())
+                .then(html => {
+                    const placeholder = document.getElementById('navbar-placeholder');
+                    if (placeholder) placeholder.innerHTML = html;
+                });
+                
+            fetch('footer.html')
+                .then(response => response.text())
+                .then(html => {
+                    const footer = document.querySelector('footer-placeholder');
+                    if (footer) footer.innerHTML = html;
+                });
+        });
+
+        // Load chatbot widget and initialize
+    document.addEventListener('DOMContentLoaded', function() {
+        fetch('chatbot-widget.html')
+            .then(response => response.text())
+            .then(html => {
+                const placeholder = document.getElementById('chatbot-widget-placeholder');
+                if (placeholder) {
+                    placeholder.innerHTML = html;
+                    // Initialize the chatbot after loading
+                    if (window.initializeChatbot) {
+                        window.initializeChatbot();
+                    }
+                }
+            })
+            .catch(error => console.error('Error loading chatbot:', error));
+    });
+    </script>
+</body>
+</html>

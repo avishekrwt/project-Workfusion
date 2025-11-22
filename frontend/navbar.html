@@ -1,0 +1,57 @@
+<!-- navbar.html -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html" aria-label="Home">
+        <img src="image/logo-regular-free-img.png" alt="Advertising Agency Logo" height="40">
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html" aria-label="Home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html" aria-label="About">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="services.html" aria-label="Services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="portfolio.html" aria-label="Portfolio">Portfolio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html" aria-label="Contact">Contact</a>
+          </li>
+        </ul>
+        
+        <div class="d-flex">
+          <div class="dropdown">
+            <a class="btn btn-outline-light dropdown-toggle account-btn" href="#" role="button" 
+               id="accountDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+               <i class="fas fa-user-circle me-1"></i> Account
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountDropdown">
+              <li id="authLinks">
+                <a class="dropdown-item" href="login.html" aria-label="Login">
+                  <i class="fas fa-sign-in-alt me-2"></i>Login
+                </a>
+              </li>
+              <li id="userLinks" style="display: none;">
+                <a class="dropdown-item" href="dashboard.html" aria-label="Dashboard">
+                  <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a class="dropdown-item" href="index.html" id="logoutBtn" aria-label="Logout">
+                  <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
